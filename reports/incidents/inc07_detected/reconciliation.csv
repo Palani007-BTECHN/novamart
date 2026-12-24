@@ -1,0 +1,14 @@
+check,expected,actual,status,explanation
+source = valid + rejected,61.0,61.0,PASS,
+staged rows = source rows,61.0,61.0,PASS,
+valid = inserted + updated + unchanged + skipped,51.0,51.0,PASS,skipped = already loaded (incremental mode)
+accepted orders missing from warehouse,0.0,0.0,PASS,
+duplicate order_ids in warehouse,0.0,0.0,PASS,
+orders with unexplained amount differences,0.0,1.0,FAIL,
+accepted net_sales = warehouse net_sales + skipped changes,281734.0,282234.0,FAIL,
+loaded rows,,31.0,INFO,rows written: inserted + updated
+source gross amount (parsable rows),,309838.0,INFO,before discounts and rejection
+rejected gross amount,,26479.0,INFO,not loaded: see rejected_records
+accepted net_sales,,281734.0,INFO,quantity x unit_price - discount
+warehouse net_sales for this batch,,282234.0,INFO,read back from MySQL
+difference from skipped changed orders,,0.0,INFO,incremental mode keeps the earlier version; run full mode to apply corrections

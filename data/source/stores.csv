@@ -1,0 +1,33 @@
+store_id,store_name,city,region
+S001,NovaMart Hyderabad Store,Hyderabad,South
+S002,NovaMart Bengaluru Store,Bengaluru,South
+S003,NovaMart Chennai Store,Chennai,South
+S004,NovaMart Mumbai Store,Mumbai,West
+S005,NovaMart Pune Store,Pune,West
+S006,NovaMart Delhi Store,Delhi,North
+S007,NovaMart Jaipur Store,Jaipur,North
+S008,NovaMart Kolkata Store,Kolkata,East
+S009,NovaMart Hyderabad Website Hub,Hyderabad,South
+S010,NovaMart Bengaluru Website Hub,Bengaluru,South
+S011,NovaMart Chennai Website Hub,Chennai,South
+S012,NovaMart Mumbai Website Hub,Mumbai,West
+S013,NovaMart Pune Website Hub,Pune,West
+S014,NovaMart Delhi Website Hub,Delhi,North
+S015,NovaMart Jaipur Website Hub,Jaipur,North
+S016,NovaMart Kolkata Website Hub,Kolkata,East
+S017,NovaMart Hyderabad App Hub,Hyderabad,South
+S018,NovaMart Bengaluru App Hub,Bengaluru,South
+S019,NovaMart Chennai App Hub,Chennai,South
+S020,NovaMart Mumbai App Hub,Mumbai,West
+S021,NovaMart Pune App Hub,Pune,West
+S022,NovaMart Delhi App Hub,Delhi,North
+S023,NovaMart Jaipur App Hub,Jaipur,North
+S024,NovaMart Kolkata App Hub,Kolkata,East
+S025,NovaMart Hyderabad Outlet,Hyderabad,South
+S026,NovaMart Bengaluru Outlet,Bengaluru,South
+S027,NovaMart Chennai Outlet,Chennai,South
+S028,NovaMart Mumbai Outlet,Mumbai,West
+S029,NovaMart Pune Outlet,Pune,West
+S030,NovaMart Delhi Outlet,Delhi,North
+S031,NovaMart Jaipur Outlet,Jaipur,North
+S032,NovaMart Kolkata Outlet,Kolkata,East

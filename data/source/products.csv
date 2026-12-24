@@ -1,0 +1,36 @@
+product_id,product_name,category,standard_price,active_flag
+P001,Earbuds,Electronics,899,Y
+P002,Smart Watch,Electronics,349,Y
+P003,Power Bank,Electronics,1949,Y
+P004,Speaker,Electronics,1749,Y
+P005,Keyboard,Electronics,1599,Y
+P006,Mouse,ELECTRONICS,1049,Y
+P007,Webcam,Electronics,849,Y
+P008,Basmati Rice 5kg,Grocery,3649,Y
+P009,Olive Oil 1L,Grocery,749,Y
+P010,Green Tea,Grocery,3949,Y
+P011,Almonds 500g, grocery ,2899,Y
+P012,Coffee 250g,GROCERY,399,Y
+P013,Honey,Grocery,349,Y
+P014,Oats 1kg,Grocery,749,Y
+P015,T-Shirt,Clothing,1549,Y
+P016,Jeans,Clothing,1649,Y
+P017,Kurta,Clothing,3399,Y
+P018,Jacket,CLOTHING,349,Y
+P019,Socks Pack,Clothing,3749,Y
+P020,Scarf,Clothing,1449,Y
+P021,Cap,Clothing,3649,Y
+P022,Table Lamp, home ,2849,Y
+P023,Bedsheet,Home,1599,Y
+P024,Cookware Set,HOME,3049,Y
+P025,Water Bottle,Home,3949,Y
+P026,Wall Clock,Home,1949,Y
+P027,Cushion,Home,199,Y
+P028,Storage Box,Home,1199,Y
+P029,Yoga Mat,Sports,2899,Y
+P030,Cricket Bat,SPORTS,2349,Y
+P031,Football,Sports,1949,Y
+P032,Dumbbells,Sports,1149,Y
+P033,Skipping Rope, sports ,1549,N
+P034,Racket,Sports,2349,Y
+P035,Gym Bag,Sports,849,N

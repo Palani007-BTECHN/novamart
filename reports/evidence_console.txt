@@ -1,0 +1,377 @@
+
+===== python3 -m src.member1_extraction.profile =====
+  dataset  row_count  column_count  null_values  duplicate_rows  duplicate_keys
+    sales         61             8            1               1               1
+customers         40             5            0               0               0
+ products         35             5            0               0               0
+   stores         32             4            0               0               0
+dataset,column,data_type,pandas_dtype,null_count,distinct_values
+sales,order_id,text,str,0,60
+sales,order_date,text,str,0,8
+sales,customer_id,text,str,0,32
+sales,product_id,text,str,0,28
+sales,quantity,text,str,0,7
+sales,unit_price,numeric,str,0,21
+sales,discount,numeric,str,0,5
+sales,store_id,text,str,1,29
+customers,customer_id,text,str,0,40
+customers,customer_name,text,str,0,20
+customers,email,text,str,0,40
+customers,city,text,str,0,17
+customers,registration_date,date,str,0,40
+products,product_id,text,str,0,35
+products,product_name,text,str,0,35
+products,category,text,str,0,13
+products,standard_price,numeric,str,0,23
+products,active_flag,text,str,0,2
+stores,store_id,text,str,0,32
+stores,store_name,text,str,0,32
+stores,city,text,str,0,8
+stores,region,text,str,0,4
+
+--- sales: first 5 records ---
+order_id order_date customer_id product_id quantity unit_price discount store_id
+ ORD1001 2026-12-01        C023       P006        4       1049       25     S017
+ ORD1002 2026-12-05        C008       P003        4       1949       50     S006
+ ORD1003 2026-12-07        C024       P019        5       3749      100     S013
+ ORD1004 2026-12-06        C015       P005        1       1599       25     S006
+ ORD1005 2026-12-04        C018       P015        1       1549       50     S024
+
+--- customers: first 5 records ---
+customer_id customer_name                     email      city registration_date
+       C001    Diya Reddy   diya.reddy1@example.com Bengaluru        2025-01-12
+       C002    Kabir Iyer   kabir.iyer2@example.com   Chennai        2025-01-23
+       C003   Ananya Khan  ananya.khan3@example.com    Mumbai        2025-02-03
+       C004  Rohan Sharma rohan.sharma4@example.com      Pune        2025-02-14
+       C005   Meera Reddy  meera.reddy5@example.com     Delhi        2025-02-25
+
+--- products: first 5 records ---
+product_id product_name    category standard_price active_flag
+      P001      Earbuds Electronics            899           Y
+      P002  Smart Watch Electronics            349           Y
+      P003   Power Bank Electronics           1949           Y
+      P004      Speaker Electronics           1749           Y
+      P005     Keyboard Electronics           1599           Y
+
+--- stores: first 5 records ---
+store_id               store_name      city region
+    S001 NovaMart Hyderabad Store Hyderabad  South
+    S002 NovaMart Bengaluru Store Bengaluru  South
+    S003   NovaMart Chennai Store   Chennai  South
+    S004    NovaMart Mumbai Store    Mumbai   West
+    S005      NovaMart Pune Store      Pune   West
+
+Reports saved in /home/claude/NovaMart_ETL_Hackathon/reports/extraction
+[exit code 0]
+
+===== python3 run_pipeline.py --reset-db =====
+Database NovaMart_ETL_DB is ready.
+[exit code 0]
+
+===== python3 run_pipeline.py --batch batch1 =====
+2026-12-24 04:10:02,222 | INFO    | RUN-20261224-041002-8338f6 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:02,348 | INFO    | Stage: extract
+2026-12-24 04:10:02,411 | INFO    | Stage: validate
+2026-12-24 04:10:02,442 | INFO    | Stage: transform
+2026-12-24 04:10:02,460 | INFO    | Stage: load
+2026-12-24 04:10:02,499 | INFO    | Stage: reconcile
+2026-12-24 04:10:02,519 | INFO    | RUN-20261224-041002-8338f6 finished: status=partial_success source=61 valid=51 rejected=10 inserted=51 updated=0 unchanged=0 skipped=0
+[exit code 0]
+
+===== python3 run_pipeline.py --batch batch1 =====
+2026-12-24 04:10:03,107 | INFO    | RUN-20261224-041003-d8361b started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:03,232 | INFO    | Stage: extract
+2026-12-24 04:10:03,296 | INFO    | Stage: validate
+2026-12-24 04:10:03,327 | INFO    | Stage: transform
+2026-12-24 04:10:03,344 | INFO    | Stage: load
+2026-12-24 04:10:03,375 | INFO    | Stage: reconcile
+2026-12-24 04:10:03,395 | INFO    | RUN-20261224-041003-d8361b finished: status=partial_success source=61 valid=51 rejected=10 inserted=0 updated=0 unchanged=51 skipped=0
+[exit code 0]
+
+===== python3 run_pipeline.py --batch batch2 --mode incremental =====
+2026-12-24 04:10:03,989 | INFO    | RUN-20261224-041003-5aedd1 started: batch=batch2 mode=incremental file=sales_orders_batch2.csv
+2026-12-24 04:10:04,115 | INFO    | Stage: extract
+2026-12-24 04:10:04,177 | INFO    | Stage: validate
+2026-12-24 04:10:04,206 | INFO    | Stage: transform
+2026-12-24 04:10:04,224 | INFO    | Stage: load
+2026-12-24 04:10:04,250 | INFO    | Stage: reconcile
+2026-12-24 04:10:04,270 | INFO    | RUN-20261224-041003-5aedd1 finished: status=partial_success source=36 valid=34 rejected=2 inserted=26 updated=0 unchanged=0 skipped=8
+[exit code 0]
+
+===== service mysql stop =====
+ * Stopping MySQL database server mysqld
+   ...done.
+[exit code 0]
+
+===== python3 run_pipeline.py --batch batch1 =====
+2026-12-24 04:10:07,912 | INFO    | RUN-20261224-041007-2683b6 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:07,973 | ERROR   | Database connection attempt 1 failed: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-12-24 04:10:09,993 | ERROR   | Database connection attempt 2 failed: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-12-24 04:10:12,014 | ERROR   | Database connection attempt 3 failed: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-12-24 04:10:12,014 | ERROR   | Cannot use MySQL at 127.0.0.1:3306: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-12-24 04:10:12,024 | INFO    | RUN-20261224-041007-2683b6 finished: status=failed source=0 valid=0 rejected=0 inserted=0 updated=0 unchanged=0 skipped=0
+[exit code 1]
+
+===== service mysql start =====
+ * Starting MySQL database server mysqld
+su: warning: cannot change directory to /nonexistent: No such file or directory
+   ...done.
+[exit code 0]
+
+===== python3 run_pipeline.py --batch batch1 =====
+2026-12-24 04:10:13,968 | INFO    | RUN-20261224-041013-6cc13c started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:14,119 | INFO    | Recovered log of run RUN-20261224-041007-2683b6 into etl_run_log
+2026-12-24 04:10:14,122 | INFO    | Stage: extract
+2026-12-24 04:10:14,188 | INFO    | Stage: validate
+2026-12-24 04:10:14,231 | INFO    | Stage: transform
+2026-12-24 04:10:14,250 | INFO    | Stage: load
+2026-12-24 04:10:14,285 | INFO    | Stage: reconcile
+2026-12-24 04:10:14,314 | INFO    | RUN-20261224-041013-6cc13c finished: status=partial_success source=61 valid=51 rejected=10 inserted=0 updated=0 unchanged=51 skipped=0
+[exit code 0]
+
+===== python3 -m src.member4_reporting.reconcile =====
+Run RUN-20261224-041013-6cc13c
+                                                     check  expected   actual status                                                                    explanation
+                                 source = valid + rejected      61.0     61.0   PASS                                                                               
+                                 staged rows = source rows      61.0     61.0   PASS                                                                               
+          valid = inserted + updated + unchanged + skipped      51.0     51.0   PASS                                    skipped = already loaded (incremental mode)
+                    accepted orders missing from warehouse       0.0      0.0   PASS                                                                               
+                          duplicate order_ids in warehouse       0.0      0.0   PASS                                                                               
+                orders with unexplained amount differences       0.0      0.0   PASS                                                                               
+accepted net_sales = warehouse net_sales + skipped changes  281734.0 281734.0   PASS                                                                               
+                                               loaded rows       NaN      0.0   INFO                                               rows written: inserted + updated
+                       source gross amount (parsable rows)       NaN 309838.0   INFO                                                 before discounts and rejection
+                                     rejected gross amount       NaN  26479.0   INFO                                               not loaded: see rejected_records
+                                        accepted net_sales       NaN 281734.0   INFO                                               quantity x unit_price - discount
+                        warehouse net_sales for this batch       NaN 281734.0   INFO                                                           read back from MySQL
+                    difference from skipped changed orders       NaN      0.0   INFO incremental mode keeps the earlier version; run full mode to apply corrections
+[exit code 0]
+
+===== python3 -m src.member4_reporting.sql_reports =====
+
+== q01_orders_and_net_sales_for_run ==
+                    run_id  total_orders net_sales
+RUN-20261224-041003-5aedd1            26 127808.00
+
+== q02_daily_net_sales ==
+order_date  orders net_sales
+2026-12-01      10  52592.00
+2026-12-02       7  12590.00
+2026-12-03       6  31534.00
+2026-12-04       4  12091.00
+2026-12-05       5  39557.00
+2026-12-06       9  64724.00
+2026-12-07      10  68646.00
+2026-12-08       4  21892.00
+2026-12-09       4  12315.00
+2026-12-10       4  12591.00
+2026-12-11       4  28787.00
+2026-12-12       4  21589.00
+2026-12-13       4  15541.00
+2026-12-14       2  15093.00
+
+== q03_sales_by_store_and_region ==
+region store_id                   store_name  orders net_sales
+  East     S016 NovaMart Kolkata Website Hub       3  15942.00
+  East     S008       NovaMart Kolkata Store       1  11745.00
+  East     S024     NovaMart Kolkata App Hub       1   1499.00
+ North     S030        NovaMart Delhi Outlet       3  24137.00
+ North     S022       NovaMart Delhi App Hub       3  17694.00
+ North     S031       NovaMart Jaipur Outlet       3  16491.00
+ North     S007        NovaMart Jaipur Store       5  15864.00
+ North     S006         NovaMart Delhi Store       4  15816.00
+ North     S014   NovaMart Delhi Website Hub       2   1822.00
+ North     S015  NovaMart Jaipur Website Hub       1   1449.00
+ North     S023      NovaMart Jaipur App Hub       1    749.00
+ South     S001     NovaMart Hyderabad Store       3  29088.00
+ South     S025    NovaMart Hyderabad Outlet       2  20942.00
+ South     S017   NovaMart Hyderabad App Hub       4  18414.00
+ South     S018   NovaMart Bengaluru App Hub       2  17443.00
+
+== q04_sales_by_category ==
+   category  orders units net_sales
+       Home      15    44  98331.00
+    Grocery      14    40  88435.00
+     Sports      12    39  79236.00
+   Clothing      17    35  72315.00
+Electronics      19    50  71225.00
+
+== q05_top_five_products ==
+product_id product_name net_sales
+      P011 Almonds 500g  40436.00
+      P010    Green Tea  35391.00
+      P025 Water Bottle  31542.00
+      P003   Power Bank  31009.00
+      P030  Cricket Bat  30437.00
+
+== q06_missing_references ==
+                    run_id order_id customer_id product_id store_id  missing_customer  missing_product  missing_store
+RUN-20261224-041002-8338f6  ORD1012        C036       P999     S017                 0                1              0
+RUN-20261224-041002-8338f6  ORD1030        C999       P032     S031                 1                0              0
+RUN-20261224-041002-8338f6  ORD1054        C018       P006                          0                0              1
+RUN-20261224-041003-d8361b  ORD1012        C036       P999     S017                 0                1              0
+RUN-20261224-041003-d8361b  ORD1030        C999       P032     S031                 1                0              0
+RUN-20261224-041003-d8361b  ORD1054        C018       P006                          0                0              1
+RUN-20261224-041013-6cc13c  ORD1012        C036       P999     S017                 0                1              0
+RUN-20261224-041013-6cc13c  ORD1030        C999       P032     S031                 1                0              0
+RUN-20261224-041013-6cc13c  ORD1054        C018       P006                          0                0              1
+
+== q07_duplicate_order_ids ==
+location                     run_id order_id  copies
+ staging RUN-20261224-041002-8338f6  ORD1001       2
+ staging RUN-20261224-041003-d8361b  ORD1001       2
+ staging RUN-20261224-041013-6cc13c  ORD1001       2
+
+== q08_rejections_by_reason ==
+      rejection_reason issue_type  records
+      INVALID_QUANTITY   rejected        6
+    INVALID_ORDER_DATE   rejected        4
+DISCOUNT_EXCEEDS_GROSS   rejected        3
+    DUPLICATE_ORDER_ID   rejected        3
+      INACTIVE_PRODUCT     review        3
+    INVALID_UNIT_PRICE   rejected        3
+      MISSING_STORE_ID   rejected        3
+      UNKNOWN_CUSTOMER   rejected        3
+       UNKNOWN_PRODUCT     review        3
+      INVALID_DISCOUNT   rejected        1
+
+== q09_runs_by_status ==
+         status  runs
+partial_success     4
+         failed     1
+
+== q10_count_comparison ==
+                    run_id          status  source_row_count  valid_row_count  rejected_row_count  loaded_row_count  unchanged_count  skipped_count  unaccounted_source_rows  unprocessed_valid_rows
+RUN-20261224-041002-8338f6 partial_success                61               51                  10                51                0              0                        0                       0
+RUN-20261224-041003-d8361b partial_success                61               51                  10                 0               51              0                        0                       0
+RUN-20261224-041003-5aedd1 partial_success                36               34                   2                26                0              8                        0                       0
+RUN-20261224-041007-2683b6          failed                 0                0                   0                 0                0              0                        0                       0
+RUN-20261224-041013-6cc13c partial_success                61               51                  10                 0               51              0                        0                       0
+
+Full results saved in /home/claude/NovaMart_ETL_Hackathon/reports/sql
+[exit code 0]
+
+===== python3 -m src.member4_reporting.incidents =====
+2026-12-24 04:10:16,788 | INFO    | RUN-20261224-041016-762385 started: batch=inc01_no_discount mode=full file=inc01_no_discount.csv
+2026-12-24 04:10:16,890 | INFO    | Stage: extract
+2026-12-24 04:10:16,898 | ERROR   | RUN-20261224-041016-762385 failed in stage 'extract': SchemaError: inc01_no_discount.csv is missing required column(s): discount
+2026-12-24 04:10:16,906 | INFO    | RUN-20261224-041016-762385 finished: status=failed source=0 valid=0 rejected=0 inserted=0 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:16,908 | INFO    | RUN-20261224-041016-16cf3d started: batch=inc02_text_quantity mode=full file=inc02_text_quantity.csv
+2026-12-24 04:10:17,006 | INFO    | Stage: extract
+2026-12-24 04:10:17,065 | INFO    | Stage: validate
+2026-12-24 04:10:17,091 | INFO    | Stage: transform
+2026-12-24 04:10:17,108 | INFO    | Stage: load
+2026-12-24 04:10:17,123 | INFO    | Stage: reconcile
+2026-12-24 04:10:17,140 | INFO    | RUN-20261224-041016-16cf3d finished: status=partial_success source=5 valid=4 rejected=1 inserted=4 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:17,143 | INFO    | RUN-20261224-041017-807333 started: batch=inc02_fixed mode=full file=inc02_fixed.csv
+2026-12-24 04:10:17,238 | INFO    | Stage: extract
+2026-12-24 04:10:17,287 | INFO    | Stage: validate
+2026-12-24 04:10:17,308 | INFO    | Stage: transform
+2026-12-24 04:10:17,324 | INFO    | Stage: load
+2026-12-24 04:10:17,336 | INFO    | Stage: reconcile
+2026-12-24 04:10:17,354 | INFO    | RUN-20261224-041017-807333 finished: status=success source=5 valid=5 rejected=0 inserted=1 updated=0 unchanged=4 skipped=0
+2026-12-24 04:10:17,496 | INFO    | RUN-20261224-041017-546038 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:17,597 | INFO    | Stage: extract
+2026-12-24 04:10:17,651 | INFO    | Stage: validate
+2026-12-24 04:10:17,684 | INFO    | Stage: transform
+2026-12-24 04:10:17,700 | INFO    | Stage: load
+2026-12-24 04:10:17,739 | INFO    | Stage: reconcile
+2026-12-24 04:10:17,760 | INFO    | RUN-20261224-041017-546038 finished: status=partial_success source=61 valid=51 rejected=10 inserted=51 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:17,761 | INFO    | RUN-20261224-041017-584221 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:17,858 | INFO    | Stage: extract
+2026-12-24 04:10:17,909 | INFO    | Stage: validate
+2026-12-24 04:10:17,941 | INFO    | Stage: transform
+2026-12-24 04:10:17,957 | INFO    | Stage: load
+2026-12-24 04:10:17,987 | INFO    | Stage: reconcile
+2026-12-24 04:10:18,008 | INFO    | RUN-20261224-041017-584221 finished: status=partial_success source=61 valid=51 rejected=10 inserted=0 updated=0 unchanged=51 skipped=0
+2026-12-24 04:10:18,012 | INFO    | RUN-20261224-041018-71417d started: batch=batch2 mode=incremental file=sales_orders_batch2.csv
+2026-12-24 04:10:18,109 | INFO    | Stage: extract
+2026-12-24 04:10:18,160 | INFO    | Stage: validate
+2026-12-24 04:10:18,188 | INFO    | Stage: transform
+2026-12-24 04:10:18,205 | INFO    | Stage: load
+2026-12-24 04:10:18,232 | INFO    | Stage: reconcile
+2026-12-24 04:10:18,256 | INFO    | RUN-20261224-041018-71417d finished: status=partial_success source=36 valid=34 rejected=2 inserted=26 updated=0 unchanged=0 skipped=8
+2026-12-24 04:10:18,258 | INFO    | RUN-20261224-041018-e43122 started: batch=inc04_unknown_product mode=full file=inc04_unknown_product.csv
+2026-12-24 04:10:18,354 | INFO    | Stage: extract
+2026-12-24 04:10:18,403 | INFO    | Stage: validate
+2026-12-24 04:10:18,428 | INFO    | Stage: transform
+2026-12-24 04:10:18,445 | INFO    | Stage: load
+2026-12-24 04:10:18,456 | INFO    | Stage: reconcile
+2026-12-24 04:10:18,474 | INFO    | RUN-20261224-041018-e43122 finished: status=partial_success source=5 valid=4 rejected=1 inserted=0 updated=0 unchanged=4 skipped=0
+2026-12-24 04:10:18,477 | INFO    | RUN-20261224-041018-79c475 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:18,498 | ERROR   | Database connection attempt 1 failed: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-12-24 04:10:18,720 | ERROR   | Database connection attempt 2 failed: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-12-24 04:10:18,720 | ERROR   | Cannot use MySQL at 127.0.0.1:1: (2003, "Can't connect to MySQL server on '127.0.0.1' ([Errno 111] Connection refused)")
+2026-12-24 04:10:18,723 | INFO    | RUN-20261224-041018-79c475 finished: status=failed source=0 valid=0 rejected=0 inserted=0 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:18,723 | INFO    | RUN-20261224-041018-6d3175 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:18,817 | INFO    | Recovered log of run RUN-20261224-041018-79c475 into etl_run_log
+2026-12-24 04:10:18,819 | INFO    | Stage: extract
+2026-12-24 04:10:18,875 | INFO    | Stage: validate
+2026-12-24 04:10:18,906 | INFO    | Stage: transform
+2026-12-24 04:10:18,923 | INFO    | Stage: load
+2026-12-24 04:10:18,955 | INFO    | Stage: reconcile
+2026-12-24 04:10:18,977 | INFO    | RUN-20261224-041018-6d3175 finished: status=partial_success source=61 valid=51 rejected=10 inserted=0 updated=0 unchanged=51 skipped=0
+2026-12-24 04:10:19,121 | INFO    | RUN-20261224-041019-aeb432 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:19,224 | INFO    | Stage: extract
+2026-12-24 04:10:19,278 | INFO    | Stage: validate
+2026-12-24 04:10:19,310 | INFO    | Stage: transform
+2026-12-24 04:10:19,327 | INFO    | Stage: load
+2026-12-24 04:10:19,350 | ERROR   | RUN-20261224-041019-aeb432 failed in stage 'load': SimulatedFailure: Injected partial load: stopped after 20 of 51 rows
+2026-12-24 04:10:19,358 | INFO    | RUN-20261224-041019-aeb432 finished: status=failed source=61 valid=51 rejected=10 inserted=20 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:19,360 | INFO    | RUN-20261224-041019-623c89 started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:19,457 | INFO    | Stage: extract
+2026-12-24 04:10:19,509 | INFO    | Stage: validate
+2026-12-24 04:10:19,541 | INFO    | Stage: transform
+2026-12-24 04:10:19,558 | INFO    | Stage: load
+2026-12-24 04:10:19,594 | INFO    | Stage: reconcile
+2026-12-24 04:10:19,616 | INFO    | RUN-20261224-041019-623c89 finished: status=partial_success source=61 valid=51 rejected=10 inserted=31 updated=0 unchanged=20 skipped=0
+2026-12-24 04:10:19,629 | INFO    | RUN-20261224-041019-2842ec started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:19,726 | INFO    | Stage: extract
+2026-12-24 04:10:19,780 | INFO    | Stage: validate
+2026-12-24 04:10:19,810 | INFO    | Stage: transform
+2026-12-24 04:10:19,827 | INFO    | Stage: load
+2026-12-24 04:10:19,860 | INFO    | Stage: reconcile
+2026-12-24 04:10:19,881 | INFO    | RUN-20261224-041019-2842ec finished: status=partial_success source=61 valid=51 rejected=10 inserted=0 updated=1 unchanged=50 skipped=0
+2026-12-24 04:10:19,891 | INFO    | RUN-20261224-041019-ae630b started: batch=inc08_bad_date mode=full file=inc08_bad_date.csv
+2026-12-24 04:10:19,990 | INFO    | Stage: extract
+2026-12-24 04:10:20,040 | INFO    | Stage: validate
+2026-12-24 04:10:20,067 | INFO    | Stage: transform
+2026-12-24 04:10:20,084 | INFO    | Stage: load
+2026-12-24 04:10:20,095 | INFO    | Stage: reconcile
+2026-12-24 04:10:20,167 | INFO    | RUN-20261224-041019-ae630b finished: status=partial_success source=5 valid=4 rejected=1 inserted=0 updated=0 unchanged=4 skipped=0
+2026-12-24 04:10:20,170 | INFO    | RUN-20261224-041020-ac14d7 started: batch=inc09_header_only mode=full file=inc09_header_only.csv
+2026-12-24 04:10:20,270 | INFO    | Stage: extract
+2026-12-24 04:10:20,279 | ERROR   | RUN-20261224-041020-ac14d7 failed in stage 'extract': EmptyInputError: inc09_header_only.csv has a header but no data rows
+2026-12-24 04:10:20,288 | INFO    | RUN-20261224-041020-ac14d7 finished: status=failed source=0 valid=0 rejected=0 inserted=0 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:20,289 | INFO    | RUN-20261224-041020-b8647f started: batch=inc09_zero_bytes mode=full file=inc09_zero_bytes.csv
+2026-12-24 04:10:20,388 | INFO    | Stage: extract
+2026-12-24 04:10:20,389 | ERROR   | RUN-20261224-041020-b8647f failed in stage 'extract': EmptyInputError: inc09_zero_bytes.csv is completely empty (no header)
+2026-12-24 04:10:20,397 | INFO    | RUN-20261224-041020-b8647f finished: status=failed source=0 valid=0 rejected=0 inserted=0 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:20,397 | INFO    | RUN-20261224-041020-c57dcc started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:20,494 | INFO    | Stage: extract
+2026-12-24 04:10:20,547 | INFO    | Stage: validate
+2026-12-24 04:10:20,582 | INFO    | Stage: transform
+2026-12-24 04:10:20,582 | ERROR   | RUN-20261224-041020-c57dcc failed in stage 'transform': SimulatedFailure: Injected unexpected failure in stage 'transform'
+2026-12-24 04:10:20,590 | INFO    | RUN-20261224-041020-c57dcc finished: status=failed source=61 valid=51 rejected=10 inserted=0 updated=0 unchanged=0 skipped=0
+2026-12-24 04:10:20,592 | INFO    | RUN-20261224-041020-207faa started: batch=batch1 mode=full file=sales_orders.csv
+2026-12-24 04:10:20,690 | WARNING | Marked 1 interrupted run(s) as failed
+2026-12-24 04:10:20,692 | INFO    | Stage: extract
+2026-12-24 04:10:20,744 | INFO    | Stage: validate
+2026-12-24 04:10:20,775 | INFO    | Stage: transform
+2026-12-24 04:10:20,792 | INFO    | Stage: load
+2026-12-24 04:10:20,823 | INFO    | Stage: reconcile
+2026-12-24 04:10:20,844 | INFO    | RUN-20261224-041020-207faa finished: status=partial_success source=61 valid=51 rejected=10 inserted=0 updated=0 unchanged=51 skipped=0
+
+INC-01       PASS  Missing discount column
+INC-02       PASS  Text in quantity
+INC-02 fix   PASS  Corrected file rerun
+INC-03       PASS  Same batch processed twice
+BATCH-2      PASS  Incremental load of new and old order_ids
+INC-04       PASS  Unknown product_id
+INC-05       PASS  Database unreachable (wrong port), then recovery
+INC-06       PASS  Partial load then safe rerun
+INC-07       PASS  Warehouse total tampered, traced, repaired
+INC-08       PASS  Invalid date
+INC-09       PASS  Empty input
+INC-10       PASS  No run is left without a final status or error
+[exit code 0]

@@ -1,0 +1,2 @@
+order_id,source_row,load_action,expected_net_sales,warehouse_net_sales
+ORD1001,2,unchanged,4171.0,4671.0

@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+logs/*
+reports/runs/
+reports/sql/
+data/processed/*
+data/rejected/*
+data/incidents/*
+
+# Generated pipeline run outputs
+reports/incidents/runs/

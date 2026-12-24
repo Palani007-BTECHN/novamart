@@ -1,0 +1,41 @@
+customer_id,customer_name,email,city,registration_date
+C001,Diya Reddy,diya.reddy1@example.com,Bengaluru,2025-01-12
+C002,Kabir Iyer,kabir.iyer2@example.com,Chennai,2025-01-23
+C003,Ananya Khan,ananya.khan3@example.com,Mumbai,2025-02-03
+C004,Rohan Sharma,rohan.sharma4@example.com,Pune,2025-02-14
+C005,Meera Reddy,meera.reddy5@example.com,Delhi,2025-02-25
+C006,Vikram Iyer,vikram.iyer6@example.com,Jaipur,2025-03-08
+C007,Sara Khan,sara.khan7@example.com,kolkata,2025-03-19
+C008,Arjun Sharma,arjun.sharma8@example.com,Hyderabad,2025-03-30
+C009,Nisha Reddy,nisha.reddy9@example.com,  BENGALURU ,2025-04-10
+C010,Aarav Iyer,aarav.iyer10@example.com,Chennai,2025-04-21
+C011,Diya Khan,diya.khan11@example.com,Mumbai,2025-05-02
+C012,Kabir Sharma,kabir.sharma12@example.com,Pune,2025-05-13
+C013,Ananya Reddy,ananya.reddy13@example.com,Delhi,2025-05-24
+C014,Rohan Iyer,rohan.iyer14@example.com,jaipur,2025-06-04
+C015,Meera Khan,meera.khan15@example.com,Kolkata,2025-06-15
+C016,Vikram Sharma,vikram.sharma16@example.com,Hyderabad,2025-06-26
+C017,Sara Reddy,sara.reddy17@example.com,Bengaluru,2025-07-07
+C018,Arjun Iyer,arjun.iyer18@example.com,  CHENNAI ,2025-07-18
+C019,Nisha Khan,nisha.khan19@example.com,Mumbai,2025-07-29
+C020,Aarav Sharma,aarav.sharma20@example.com,Pune,2025-08-09
+C021,Diya Reddy,diya.reddy21@example.com,delhi,2025-08-20
+C022,Kabir Iyer,kabir.iyer22@example.com,Jaipur,2025-08-31
+C023,Ananya Khan,ananya.khan23@example.com,Kolkata,2025-09-11
+C024,Rohan Sharma,rohan.sharma24@example.com,Hyderabad,2025-09-22
+C025,Meera Reddy,meera.reddy25@example.com,Bengaluru,2025-10-03
+C026,Vikram Iyer,vikram.iyer26@example.com,Chennai,2025-10-14
+C027,Sara Khan,sara.khan27@example.com,  MUMBAI ,2025-10-25
+C028,Arjun Sharma,arjun.sharma28@example.com,pune,2025-11-05
+C029,Nisha Reddy,nisha.reddy29@example.com,Delhi,2025-11-16
+C030,Aarav Iyer,aarav.iyer30@example.com,Jaipur,2025-11-27
+C031,Diya Khan,diya.khan31@example.com,Kolkata,2025-12-08
+C032,Kabir Sharma,kabir.sharma32@example.com,Hyderabad,2025-12-19
+C033,Ananya Reddy,ananya.reddy33@example.com,Bengaluru,2025-12-30
+C034,Rohan Iyer,rohan.iyer34@example.com,Chennai,2026-01-10
+C035,Meera Khan,meera.khan35@example.com,mumbai,2026-01-21
+C036,Vikram Sharma,vikram.sharma36@example.com,  PUNE ,2026-02-01
+C037,Sara Reddy,sara.reddy37@example.com,Delhi,2026-02-12
+C038,Arjun Iyer,arjun.iyer38@example.com,Jaipur,2026-02-23
+C039,Nisha Khan,nisha.khan39@example.com,Kolkata,2026-03-06
+C040,Aarav Sharma,aarav.sharma40@example.com,Hyderabad,2026-03-17

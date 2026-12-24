@@ -1,0 +1,31 @@
+--- sales: first 5 records ---
+order_id order_date customer_id product_id quantity unit_price discount store_id
+ ORD1001 2026-12-01        C023       P006        4       1049       25     S017
+ ORD1002 2026-12-05        C008       P003        4       1949       50     S006
+ ORD1003 2026-12-07        C024       P019        5       3749      100     S013
+ ORD1004 2026-12-06        C015       P005        1       1599       25     S006
+ ORD1005 2026-12-04        C018       P015        1       1549       50     S024
+
+--- customers: first 5 records ---
+customer_id customer_name                     email      city registration_date
+       C001    Diya Reddy   diya.reddy1@example.com Bengaluru        2025-01-12
+       C002    Kabir Iyer   kabir.iyer2@example.com   Chennai        2025-01-23
+       C003   Ananya Khan  ananya.khan3@example.com    Mumbai        2025-02-03
+       C004  Rohan Sharma rohan.sharma4@example.com      Pune        2025-02-14
+       C005   Meera Reddy  meera.reddy5@example.com     Delhi        2025-02-25
+
+--- products: first 5 records ---
+product_id product_name    category standard_price active_flag
+      P001      Earbuds Electronics            899           Y
+      P002  Smart Watch Electronics            349           Y
+      P003   Power Bank Electronics           1949           Y
+      P004      Speaker Electronics           1749           Y
+      P005     Keyboard Electronics           1599           Y
+
+--- stores: first 5 records ---
+store_id               store_name      city region
+    S001 NovaMart Hyderabad Store Hyderabad  South
+    S002 NovaMart Bengaluru Store Bengaluru  South
+    S003   NovaMart Chennai Store   Chennai  South
+    S004    NovaMart Mumbai Store    Mumbai   West
+    S005      NovaMart Pune Store      Pune   West

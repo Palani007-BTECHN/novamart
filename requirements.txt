@@ -5,3 +5,4 @@ cryptography>=42
 python-dotenv>=1.0
 streamlit>=1.33,<2
 pytest>=8
+openpyxl>=3.1
